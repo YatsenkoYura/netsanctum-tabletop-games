@@ -1,4 +1,10 @@
-from app.core.module_types import MigrationSpec, ModuleSpec, ShareSelectionType, ShareSpec
+from app.core.module_types import (
+    HttpPathSpec,
+    MigrationSpec,
+    ModuleSpec,
+    ShareSelectionType,
+    ShareSpec,
+)
 
 MODULE = ModuleSpec(
     id="tabletop_games",
@@ -6,6 +12,11 @@ MODULE = ModuleSpec(
     title_en="Tabletop Games",
     title_ru="Настольные игры",
     dashboard_url="/tabletop",
+    http_paths=(
+        # A guest has only the invitation link, never a session.
+        HttpPathSpec("/tabletop/join/*", cross_site=True, private_page=True),
+        HttpPathSpec("/tabletop/room/*", private_page=True),
+    ),
     order=40,
     router="app.modules.tabletop_games.router:router",
     models="app.modules.tabletop_games.models",
