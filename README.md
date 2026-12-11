@@ -12,3 +12,7 @@ NETSANCTUM_EXTERNAL_MODULES=https://github.com/YatsenkoYura/netsanctum-tabletop-
 Several modules are separated by commas. Append `#<tag or commit>` to pin a
 version; without it, `docker compose build --no-cache` picks up new commits.
 The repository root is the module folder `app/modules/tabletop_games`.
+
+## Checks
+
+Enable them once after cloning: `pre-commit install`.
